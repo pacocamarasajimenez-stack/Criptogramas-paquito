@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5ead6"><meta name="description" content="Once criptogramas nuevos cada día. Uno principal y diez retos progresivos.">
+<title>Criptogramas diarios, Paco</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='54' rx='13' fill='%23d9a85d'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23f5d99e' stroke='%23a86e32' stroke-width='2'/%3E%3Cpath d='M18 22l5 3m18-3l-5 3M15 34l6 1m28-1l-6 1M22 47l3-5m17 5l-3-5M31 12v6m0 28v6' stroke='%23a86e32' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#fbf6ed;--ink:#30291f;--muted:#796f60;--brown:#80532d;--gold:#d8aa67;--line:#e8ddcb;--white:#fffdf9;--green:#477b55}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-serif,Georgia,Cambria,serif}
+header{padding:25px 18px 19px;text-align:center;background:#f2e5ce;border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:center;align-items:center;gap:12px}.cookie{width:53px;height:53px;border-radius:50%;background:#f4d99e;border:3px solid #a86e32;box-shadow:inset 0 0 0 4px #eac681;position:relative;flex:none}
+.cookie:before,.cookie:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#a86e32;box-shadow:14px 6px #a86e32, -5px 17px #a86e32, 13px 27px #a86e32,27px 17px #a86e32;left:12px;top:10px}
+h1{font-size:clamp(1.65rem,5vw,2.4rem);margin:0;color:#56391f;letter-spacing:-.04em}.tag{margin:8px 0 0;color:#78634a;font: .95rem system-ui,sans-serif}
+main{width:min(920px,100% - 28px);margin:25px auto 55px}.date{text-align:center;color:var(--muted);font: .85rem system-ui,sans-serif;margin-bottom:17px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:15px}.tab{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:12px 8px;font:600 .9rem system-ui;color:var(--muted);cursor:pointer}.tab.active{background:#79512f;color:white;border-color:#79512f}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,27px);box-shadow:0 5px 18px #5c3c1110}
+.kicker{font:700 .72rem system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#987044}.card h2{margin:7px 0 5px;font-size:1.55rem}.desc{font: .9rem system-ui,sans-serif;color:var(--muted);margin:0 0 18px}
+.crypt{font:700 clamp(1.2rem,4vw,1.8rem) ui-monospace,monospace;letter-spacing:.09em;line-height:1.9;overflow-wrap:anywhere;padding:16px 13px;background:#f8f0e2;border-radius:12px;text-align:center;user-select:none}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:10px;padding:11px 15px;background:#79512f;color:white;font:600 .9rem system-ui;cursor:pointer}.btn.secondary{background:#efe4d2;color:#533c25}.btn:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid #d6a45e;outline-offset:2px}
+.mapping{margin-top:20px}.mapping h3{font-size:1rem;margin:0 0 10px}.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:8px}.mapitem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:#fff}.mapitem label{font:700 .72rem system-ui;color:var(--muted)}.mapitem input{width:42px;text-align:center;text-transform:uppercase;border:1px solid #d8c8b1;border-radius:6px;padding:7px;font:700 1rem ui-monospace}
+.feedback{min-height:25px;margin:12px 0 0;font:600 .9rem system-ui}.feedback.good{color:var(--green)}.feedback.bad{color:#a34832}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 2px 10px}.listhead h2{font-size:1.2rem;margin:0}.progress{font: .8rem system-ui;color:var(--muted)}
+.puzzles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.puzzle{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--white);cursor:pointer;text-align:left;color:inherit}.puzzle.selected{border:2px solid #956b3c;padding:13px;background:#fffaf1}.puzzle strong{display:block;font:600 .92rem system-ui}.puzzle span{display:block;margin-top:5px;color:var(--muted);font:.8rem system-ui}.puzzle .done{color:var(--green);font-weight:700}
+.note{text-align:center;color:var(--muted);font: .78rem system-ui;margin-top:22px}
+@media(min-width:700px){.tabs{max-width:440px;margin-left:auto;margin-right:auto}}
+</style></head>
+<body>
+<header><div class="brand"><div class="cookie" aria-hidden="true"></div><div><h1>Criptogramas diarios, Paco</h1><p class="tag">Un poco de ingenio cada día.</p></div></div></header>
+<main><div class="date" id="today"></div>
+<div class="tabs"><button class="tab active" id="mainTab">⭐ Criptograma principal</button><button class="tab" id="dailyTab">🍪 Los 10 retos</button></div>
+<section class="card" id="play">
+<div class="kicker" id="kicker">Reto principal · Nivel especial</div><h2 id="puzzleTitle">El criptograma del día</h2><p class="desc" id="puzzleDesc">Descifra la frase. Cada letra representa siempre otra letra.</p>
+<div class="crypt" id="cipher" aria-label="Texto cifrado"></div>
+<div class="mapping"><h3>Tu clave de letras</h3><div class="mapgrid" id="mapgrid"></div></div>
+<div class="controls"><button class="btn" id="check">Comprobar respuesta</button><button class="btn secondary" id="hint">Pista</button><button class="btn secondary" id="clear">Borrar letras</button></div><p class="feedback" id="feedback" aria-live="polite"></p>
+</section>
+<div class="listhead"><h2>Los 11 de hoy</h2><span class="progress" id="progress">0 de 11 resueltos</span></div><section class="puzzles" id="puzzles"></section>
+<p class="note">Cada día se prepara una nueva colección. Las frases son originales y los retos se guardan en este dispositivo.</p>
+</main>
+<script>
+const phrases=[
+"LA CURIOSIDAD ABRE PUERTAS QUE LA PRISA NI SIQUIERA VE",
+"QUIEN OBSERVA CON ATENCION DESCUBRE MAS DE UN CAMINO",
+"LAS BUENAS PREGUNTAS SON EL PRINCIPIO DE GRANDES IDEAS",
+"EL CONOCIMIENTO CRECE CUANDO SE COMPARTE",
+"NINGUN CAMINO LARGO SE RECORRE SIN DAR EL PRIMER PASO",
+"LA PACIENCIA TAMBIEN ES UNA FORMA DE VALENTIA",
+"APRENDER ES CAMBIAR LA FORMA DE MIRAR EL MUNDO",
+"UNA IDEA CLARA PUEDE ILUMINAR UN DIA ENTERO",
+"EL ERROR ENSEÑA LO QUE EL ACIERTO A VECES OCULTA",
+"LA CONSTANCIA CONVIERTE LO PEQUEÑO EN ALGO GRANDE",
+"PIENSA DESPACIO Y AVANZA CON DECISION"
+];
+const alphabet="ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+const today=new Date(),dateKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+document.getElementById("today").textContent=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(today);
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function makeCipher(text,seed){const r=rng(seed),sh=[...alphabet];for(let i=sh.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}let map={};[...alphabet].forEach((c,i)=>map[c]=sh[i]);return [...text].map(c=>map[c]||c).join("")}
+const order=[0,1,2,3,4,5,6,7,8,9,10].map((n)=>({index:n,phrase:phrases[n],cipher:makeCipher(phrases[n],hash(dateKey+":"+n)),level:n===0?"Principal":n<4?"Fácil":n<8?"Intermedio":"Difícil"}));
+let selected=0,answers=Array.from({length:11},()=>({})),solved=new Set();
+const $=id=>document.getElementById(id);
+function letters(s){return [...new Set([...s].filter(c=>alphabet.includes(c)))].sort((a,b)=>alphabet.indexOf(a)-alphabet.indexOf(b))}
+function render(){const p=order[selected];$("kicker").textContent=selected===0?"Reto principal · Nivel especial":"Reto "+selected+" de 10 · "+p.level;$("puzzleTitle").textContent=selected===0?"El criptograma del día":"Reto "+selected;$("puzzleDesc").textContent="Descifra la frase. Cada símbolo cifrado corresponde a una letra."; $("cipher").textContent=p.cipher;
+$("mapgrid").innerHTML="";letters(p.cipher).forEach(c=>{let wrap=document.createElement("div");wrap.className="mapitem";let lab=document.createElement("label");lab.textContent=c+" →";lab.htmlFor="m"+c;let inp=document.createElement("input");inp.id="m"+c;inp.maxLength=1;inp.autocomplete="off";inp.value=answers[selected][c]||"";inp.setAttribute("aria-label","La letra "+c+" significa");inp.addEventListener("input",()=>{inp.value=inp.value.toLocaleUpperCase("es-ES").replace(/[^A-ZÑ]/g,"").slice(-1);answers[selected][c]=inp.value});wrap.append(lab,inp);$("mapgrid").append(wrap)});
+$("feedback").textContent=solved.has(selected)?"¡Resuelto! Puedes seguir practicando.":"";$("feedback").className="feedback"+(solved.has(selected)?" good":"");$("mainTab").classList.toggle("active",selected===0);$("dailyTab").classList.toggle("active",selected!==0);renderList()}
+function renderList(){$("puzzles").innerHTML="";order.forEach(p=>{let b=document.createElement("button");b.className="puzzle"+(p.index===selected?" selected":"");b.innerHTML="<strong>"+(p.index===0?"⭐ Principal":"🍪 Reto "+p.index)+"</strong><span>"+p.level+" · "+(solved.has(p.index)?"✓ Resuelto":"Pendiente")+"</span>";b.addEventListener("click",()=>{selected=p.index;render();window.scrollTo({top:0,behavior:"smooth"})});$("puzzles").append(b)});$("progress").textContent=solved.size+" de 11 resueltos"}
+function guess(){return [...order[selected].phrase].map(c=>alphabet.includes(c)?(answers[selected][c]||"·"):c).join("")}
+$("check").addEventListener("click",()=>{if(guess()===order[selected].phrase){solved.add(selected);$("feedback").textContent="¡Correcto! Has descifrado el criptograma."; $("feedback").className="feedback good";renderList()}else{$("feedback").textContent="Todavía no coincide. Revisa las letras y vuelve a intentarlo.";$("feedback").className="feedback bad"}});
+$("hint").addEventListener("click",()=>{let p=order[selected].phrase;let c=letters(order[selected].cipher).find(x=>!answers[selected][x]);if(c){let pos=order[selected].cipher.indexOf(c);let plain=p[pos];answers[selected][c]=plain;let inp=$("m"+c);if(inp)inp.value=plain;$("feedback").textContent="Pista: una letra nueva ya está colocada."; $("feedback").className="feedback"}else{$("feedback").textContent="Ya tienes todas las letras de la clave."}});
+$("clear").addEventListener("click",()=>{answers[selected]={};solved.delete(selected);render()});
+$("mainTab").addEventListener("click",()=>{selected=0;render()});$("dailyTab").addEventListener("click",()=>{selected=1;render()});
+render();
+</script></body></html>
