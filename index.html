@@ -1,40 +1,108 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5e8cb"><title>Criptogramas diarios, Paco</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c98c43'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23f4d79a' stroke='%23a66b2e' stroke-width='2'/%3E%3Cpath d='M14 20l5 2m26-2l-5 2M11 33h6m30 0h6M18 46l5-4m23 4l-5-4M32 9v5m0 36v5' stroke='%23a66b2e' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-family='Georgia' font-size='10' font-weight='bold' fill='%23824d22'>MARÍA</text%3E%3C/svg%3E">
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5ead7"><title>Criptogramas de Paco</title>
 <style>
-:root{--bg:#fbf6eb;--paper:#fffdf8;--ink:#33291f;--muted:#786b5a;--brown:#80512c;--gold:#d8aa68;--line:#e8dcc8;--green:#34734a;--red:#a74432}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}header{background:#f2e3c5;border-bottom:1px solid var(--line);padding:22px 15px;text-align:center}.brand{display:flex;align-items:center;justify-content:center;gap:13px}.cookie{width:66px;height:66px;flex:none;border-radius:50%;background:#f3d797;border:3px solid #a96d31;box-shadow:inset 0 0 0 4px #e8c27d;position:relative;display:grid;place-items:center;color:#8a5428;font:bold 10px Georgia}.cookie:before{content:"";position:absolute;inset:5px;border:1.5px dashed #b77c3e;border-radius:50%}.cookie:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 16px 15px,#a96d31 0 2px,transparent 2.5px),radial-gradient(circle at 47px 18px,#a96d31 0 2px,transparent 2.5px),radial-gradient(circle at 12px 39px,#a96d31 0 2px,transparent 2.5px),radial-gradient(circle at 51px 43px,#a96d31 0 2px,transparent 2.5px)}h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:0;color:#56371f}.tag{font:.9rem system-ui;color:#78634a;margin:5px 0 0}main{width:min(920px,calc(100% - 28px));margin:22px auto 50px}.date{text-align:center;color:var(--muted);font:.82rem system-ui;margin-bottom:16px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:12px 8px;font:600 .9rem system-ui;color:var(--muted)}.tab.active{background:var(--brown);color:white}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(17px,4vw,27px);box-shadow:0 5px 18px #5c3c1110}.eyebrow{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:#987044}.card h2{font-size:1.5rem;margin:7px 0}.desc{font:.9rem system-ui;color:var(--muted);margin:0 0 17px}.clue{font-size:clamp(1.12rem,3.8vw,1.45rem);line-height:1.55;padding:19px 17px;background:#f8efdf;border-left:4px solid var(--gold);border-radius:9px}.clue b{color:#69421f}.tip{font:.82rem system-ui;color:var(--muted);margin:12px 0 6px}.answer{width:100%;padding:14px;border:1px solid #d9c8ae;border-radius:10px;background:white;font:600 1rem system-ui}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 15px;background:#79512f;color:white;font:600 .9rem system-ui}.btn.alt{background:#eee3d1;color:#533c25}.feedback{min-height:23px;margin:12px 0 0;font:600 .9rem system-ui}.good{color:var(--green)}.bad{color:var(--red)}.explain{display:none;margin-top:14px;padding:13px 15px;border-radius:10px;background:#f3eadb;font:.88rem/1.5 system-ui}.explain.show{display:block}.listhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.listhead h2{font-size:1.18rem;margin:0}.progress{font:.8rem system-ui;color:var(--muted)}.puzzles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}.puzzle{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;color:inherit}.puzzle.selected{border:2px solid #956b3c;padding:12px;background:#fffaf1}.puzzle strong{display:block;font:600 .9rem system-ui}.puzzle span{display:block;margin-top:5px;color:var(--muted);font:.78rem system-ui}.note{text-align:center;color:var(--muted);font:.76rem system-ui;margin-top:21px}@media(min-width:700px){.tabs{max-width:460px;margin-left:auto;margin-right:auto}}
-</style></head><body>
-<header><div class="brand"><div class="cookie" aria-label="Galleta María">MARÍA</div><div><h1>Criptogramas diarios, Paco</h1><p class="tag">Lee entre líneas. Piensa diferente.</p></div></div></header>
-<main><div class="date" id="today"></div><div class="tabs"><button class="tab active" id="mainTab">⭐ Criptograma principal</button><button class="tab" id="dailyTab">🍪 Los 10 retos</button></div>
-<section class="card"><div class="eyebrow" id="eyebrow"></div><h2 id="title"></h2><p class="desc" id="desc"></p><div class="clue" id="clue"></div><p class="tip">Escribe la frase completa como solución:</p><input class="answer" id="answer" placeholder="Tu respuesta…" autocomplete="off"><div class="buttons"><button class="btn" id="check">Comprobar</button><button class="btn alt" id="hint">Pista</button><button class="btn alt" id="explainBtn">Ver explicación</button></div><p class="feedback" id="feedback" aria-live="polite"></p><div class="explain" id="explain"></div></section>
-<div class="listhead"><h2>Los 11 de hoy</h2><span class="progress" id="progress"></span></div><section class="puzzles" id="puzzles"></section><p class="note">Colección diaria de enigmas. El progreso se conserva en este dispositivo.</p></main>
+:root{--bg:#f5ead7;--paper:#fffdf8;--ink:#30271f;--muted:#7c6d5b;--brown:#704525;--gold:#d5a35d;--line:#e7d8c1;--green:#34734a;--red:#a74432}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+header{text-align:center;padding:25px 15px 20px;background:#efe0c4;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:0;color:#56371f}.subtitle{font: .9rem system-ui;color:var(--muted);margin:7px 0 0}
+main{width:min(780px,calc(100% - 28px));margin:22px auto 45px}
+.date{text-align:center;color:var(--muted);font:.82rem system-ui;margin-bottom:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.tab{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font:600 .9rem system-ui;color:var(--muted)}
+.tab.active{background:var(--brown);color:white}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,28px);box-shadow:0 6px 20px #5337180c}
+.eyebrow{font:700 .72rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:#987044}
+h2{font-size:clamp(1.5rem,4vw,1.9rem);margin:8px 0}.desc{font:.9rem system-ui;color:var(--muted);margin:0 0 18px}
+.clue{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.55;padding:22px 19px;background:#f8efdf;border-left:4px solid var(--gold);border-radius:10px}
+.clue strong{color:#704525}.tip{font:.83rem system-ui;color:var(--muted);margin:17px 0 7px}
+.answer{width:100%;padding:14px;border:1px solid #d9c8ae;border-radius:10px;background:white;font:600 1rem system-ui;outline-color:var(--gold)}
+.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--brown);color:white;font:600 .9rem system-ui}
+.btn.alt{background:#eee3d1;color:#533c25}
+.feedback{min-height:22px;margin:13px 0 0;font:600 .9rem system-ui}.good{color:var(--green)}.bad{color:var(--red)}
+.explain{display:none;margin-top:13px;padding:14px;border-radius:10px;background:#f3eadb;font:.9rem/1.55 system-ui}.explain.show{display:block}
+.listhead{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.listhead h2{font-size:1.2rem;margin:0}.progress{font:.8rem system-ui;color:var(--muted)}
+.puzzles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.puzzle{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;color:inherit}
+.puzzle.selected{border:2px solid #956b3c;padding:12px;background:#fffaf1}
+.puzzle strong{display:block;font:600 .9rem system-ui}.puzzle span{display:block;margin-top:5px;color:var(--muted);font:.78rem system-ui}
+.note{text-align:center;color:var(--muted);font:.76rem system-ui;margin-top:20px}
+@media(min-width:650px){.tabs{max-width:480px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<header><h1>Criptogramas diarios</h1><p class="subtitle">Una definición. El resto, ingenio.</p></header>
+<main>
+<div class="date" id="today"></div>
+<div class="tabs"><button class="tab active" id="mainTab">⭐ Criptograma principal</button><button class="tab" id="dailyTab">🍪 Los 10 retos</button></div>
+<section class="card">
+<div class="eyebrow" id="eyebrow"></div><h2 id="title"></h2>
+<p class="desc" id="desc">Resuelve el juego de palabras. La definición está mezclada con los indicadores.</p>
+<div class="clue" id="clue"></div>
+<p class="tip">Escribe la solución:</p>
+<input class="answer" id="answer" placeholder="Tu respuesta…" autocomplete="off" spellcheck="false">
+<div class="buttons"><button class="btn" id="check">Comprobar</button><button class="btn alt" id="hint">Pista</button><button class="btn alt" id="explainBtn">Ver explicación</button></div>
+<p class="feedback" id="feedback" aria-live="polite"></p><div class="explain" id="explain"></div>
+</section>
+<div class="listhead"><h2>Los 11 de hoy</h2><span class="progress" id="progress"></span></div>
+<section class="puzzles" id="puzzles"></section>
+<p class="note">El reto principal cambia de dificultad. Los diez retos avanzan de menor a mayor dificultad.</p>
+</main>
 <script>
-const mainPool=[
-{a:"ORDEN Y PROGRESO",c:"Lema nacional de Brasil: <b>RONDE revuelto</b> (anagrama) + conjunción copulativa + avance.",h:"La palabra revuelta es RONDE.",e:"«Revuelto» indica un anagrama: RONDE → ORDEN. Después se añade Y y PROGRESO, sinónimo de avance.",k:"Anagrama",d:3},
-{a:"ROMA NO SE CONSTRUYÓ EN UN DÍA",v:["ROMA NO SE CONSTRUYÓ EN UN DÍA","ROMA NO SE HIZO EN UN DÍA"],c:"Dicho sobre las grandes obras: ciudad eterna (AMOR <b>revuelto</b>) + negación + pronombre reflexivo + construir en pasado + preposición + artículo + jornada.",h:"La ciudad eterna se obtiene reordenando AMOR.",e:"«Revuelto» señala el anagrama AMOR → ROMA. Después: NO + SE + CONSTRUYÓ + EN + UN + DÍA. También se acepta «hizo» como variante equivalente.",k:"Anagrama",d:4},
-{a:"A VER SI NOS VEMOS",c:"Expresión para proponer un encuentro: <b>HABER</b> dicho en voz alta (homófono) + condición + nosotros + mirar en presente.",h:"La primera parte suena igual que el infinitivo HABER.",e:"«Dicho en voz alta» indica homofonía: HABER suena como A VER. Se completa con SI + NOS + VEMOS.",k:"Homófono",d:5},
-{a:"EL SABER NO OCUPA LUGAR",c:"Refrán sobre aprender: conocimiento (SABER), negación, tener espacio (OCUPA) y sitio (LUGAR).",h:"Es un refrán conocido sobre el conocimiento.",e:"SABER y LUGAR se obtienen por definición; NO expresa negación y OCUPA equivale a tener espacio.",k:"Definición y sinónimos",d:2}
-];
 const daily=[
-{a:"A BUEN HAMBRE NO HAY PAN DURO",c:"Refrán: contrario de malo + apetito + negación + existir + alimento básico + contrario de blando.",h:"La necesidad cambia cómo vemos las cosas.",e:"Construcción por sinónimos y antónimos: BUEN, HAMBRE, NO HAY, PAN, DURO.",k:"Sinónimos y antónimos",d:1},
-{a:"QUIEN MUCHO ABARCA POCO APRIETA",c:"Refrán: pronombre relativo + bastante + verbo agarrar (3.ª persona) + cantidad escasa + presionar.",h:"Trata sobre intentar hacer demasiadas cosas.",e:"QUIEN + MUCHO + ABARCA + POCO + APRIETA.",k:"Definiciones",d:2},
-{a:"NO HAY MAL QUE POR BIEN NO VENGA",c:"Refrán optimista: negación + existir + contrario de bueno + relativo + preposición + contrario de mal + negación + llegar.",h:"Empieza con dos palabras que niegan la existencia.",e:"Se encadenan equivalencias: NO / HAY / MAL / QUE / POR / BIEN / NO / VENGA.",k:"Sinónimos y antónimos",d:3},
-{a:"AL PAN PAN Y AL VINO VINO",c:"Expresión para hablar claro: contracción A+EL + alimento de trigo + repetición; conjunción; contracción A+EL + bebida de uva + repetición.",h:"Pide llamar a cada cosa por su nombre.",e:"Construcción paralela: AL PAN PAN + Y + AL VINO VINO.",k:"Repetición y estructura",d:4},
-{a:"EN BOCA CERRADA NO ENTRAN MOSCAS",c:"Refrán: preposición + parte por donde hablamos + participio de cerrar + negación + entrar (plural) + insectos.",h:"El consejo es pensar antes de hablar.",e:"Las definiciones y la estructura de la frase forman el refrán.",k:"Definición",d:5},
-{a:"MÁS VALE TARDE QUE NUNCA",c:"Refrán: cantidad superior + tener valor (3.ª persona) + después de la hora + comparativo + en ningún momento.",h:"Anima a hacer algo aunque llegue con retraso.",e:"MÁS + VALE + TARDE + QUE + NUNCA, mediante definiciones.",k:"Definiciones",d:6},
-{a:"QUIEN A BUEN ÁRBOL SE ARRIMA BUENA SOMBRA LE COBIJA",c:"Refrán: relativo + hacia + contrario de malo + planta leñosa + acercarse (3.ª persona) + protección del sol.",h:"Aconseja acercarse a buenas compañías.",e:"Las piezas se obtienen por definiciones, enlaces y equivalencias.",k:"Sinónimos",d:7},
-{a:"A PALABRAS NECIAS OÍDOS SORDOS",c:"Refrán: preposición + términos hablados + torpes + sentido de la audición + contrario de oyentes.",h:"No prestes atención a comentarios absurdos.",e:"PALABRAS equivale a términos; NECIAS a torpes; OÍDOS SORDOS completa el consejo.",k:"Sinónimos y antónimos",d:8},
-{a:"EL HÁBITO NO HACE AL MONJE",c:"Dicho sobre las apariencias: vestimenta religiosa + negación + fabricar (3.ª persona) + A+EL + religioso.",h:"No juzgues a alguien solo por su aspecto.",e:"HÁBITO también significa vestimenta; NO + HACE + AL + MONJE completa la frase.",k:"Doble significado",d:9},
-{a:"QUIEN LA SIGUE LA CONSIGUE",c:"Frase sobre la perseverancia: relativo + artículo + perseguir (3.ª persona) + artículo + obtener (3.ª persona). Observa la repetición.",h:"La misma estructura se repite antes de dos verbos.",e:"La pista se apoya en la repetición de LA y en las definiciones SIGUE y CONSIGUE.",k:"Repetición y definición",d:10}
+{a:"AVE",c:"<strong>Pájaro:</strong> NAVE sin cabeza.",h:"Quita la primera letra de NAVE.",e:"«Pájaro» es la definición. «Sin cabeza» indica quitar la primera letra de NAVE: NAVE − N = AVE.",k:"Supresión",d:1},
+{a:"ROMA",c:"<strong>Capital:</strong> AMOR revuelto.",h:"«Revuelto» indica que tienes que cambiar el orden de las letras.",e:"«Capital» define ROMA. «Revuelto» es el indicador de anagrama: AMOR → ROMA.",k:"Anagrama",d:2},
+{a:"LUNA",c:"<strong>Satélite:</strong> comienzo de Lunes + UNA.",h:"Toma la primera letra de «Lunes» y únela a UNA.",e:"«Satélite» define LUNA. «Comienzo de Lunes» aporta L; al añadir UNA resulta L + UNA = LUNA.",k:"Yuxtaposición",d:3},
+{a:"GATO",c:"<strong>Felino:</strong> TOGA trastocada.",h:"Busca un anagrama de TOGA.",e:"«Felino» define GATO. «Trastocada» indica anagrama: TOGA → GATO.",k:"Anagrama",d:4},
+{a:"MAR",c:"<strong>Océano:</strong> aMARillo lo esconde.",h:"La respuesta está escondida, seguida y en orden, dentro de una palabra de la pista.",e:"«Océano» define MAR. El indicador «lo esconde» señala que MAR aparece dentro de aMARillo.",k:"Palabra escondida",d:5},
+{a:"TUBO",c:"<strong>Conducto:</strong> TUVO, al oído.",h:"Piensa en dos palabras que suenan igual, aunque se escriban distinto.",e:"«Conducto» define TUBO. «Al oído» indica homofonía: TUVO y TUBO suenan igual en español.",k:"Homófono",d:6},
+{a:"OCAS",c:"<strong>Aves:</strong> SACO vuelto.",h:"«Vuelto» indica que debes leer SACO en sentido contrario.",e:"«Aves» define OCAS. «Vuelto» indica inversión: SACO al revés = OCAS.",k:"Inversión",d:7},
+{a:"LORO",c:"<strong>Papagayo:</strong> primeras de La Osa Robó Oro.",h:"Lee únicamente la primera letra de cada palabra después de los dos puntos.",e:"«Papagayo» define LORO. Las iniciales de La Osa Robó Oro forman L-O-R-O.",k:"Iniciales",d:8},
+{a:"AMOR",c:"<strong>Afecto:</strong> finales de poemA, draMa, cantO y doloR.",h:"Toma la última letra de cada una de las cuatro palabras.",e:"«Afecto» define AMOR. Las letras finales de poemA, draMa, cantO y doloR forman A-M-O-R.",k:"Finales",d:9},
+{a:"DESTINO",c:"<strong>Sino:</strong> el pequeño DINO rodea casi todo el ESTE.",h:"«Casi todo» pide quitar la última letra de ESTE. Después, introduce lo que queda dentro de DINO.",e:"«Sino» es la definición de DESTINO. «Pequeño DINO» aporta DINO; «casi todo el ESTE» da EST (ESTE sin su última E); «rodea» indica meter EST dentro de DINO: D(EST)INO = DESTINO.",k:"Inserción",d:10}
 ];
-const $=id=>document.getElementById(id), norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:¡!¿?]/g,"").replace(/\s+/g," ").trim().toLocaleUpperCase("es");
-const date=new Date(),key=[date.getFullYear(),date.getMonth()+1,date.getDate()].join("-");
-$("today").textContent=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
-let seed=key.split("").reduce((a,c)=>a+c.charCodeAt(0),0);seed=(seed*1664525+1013904223)>>>0;const main=mainPool[Math.floor(seed/4294967296*mainPool.length)],puzzles=[main,...daily],stateKey="cryptic-paco-"+key;
-let saved={};try{saved=JSON.parse(localStorage.getItem(stateKey)||"{}")}catch(e){}let selected=0,solved=new Set(saved.solved||[]);
-function save(){try{localStorage.setItem(stateKey,JSON.stringify({solved:[...solved]}))}catch(e){}}
-function render(){let p=puzzles[selected];$("eyebrow").textContent=selected===0?"Reto principal · dificultad sorpresa":"Reto "+selected+" de 10 · nivel "+p.d+"/10";$("title").textContent=selected===0?"El enigma principal":"Reto "+selected;$("desc").textContent="Mecanismo: "+p.k+". Descifra la frase a partir de las pistas.";$("clue").innerHTML=p.c;$("answer").value="";$("feedback").textContent=solved.has(selected)?"✓ Ya lo has resuelto. Puedes volver a intentarlo.":"";$("feedback").className="feedback"+(solved.has(selected)?" good":"");$("explain").textContent=p.e;$("explain").classList.remove("show");$("mainTab").classList.toggle("active",selected===0);$("dailyTab").classList.toggle("active",selected!==0);renderList()}
-function renderList(){$("puzzles").innerHTML="";puzzles.forEach((p,i)=>{let b=document.createElement("button");b.className="puzzle"+(i===selected?" selected":"");b.innerHTML="<strong>"+(i===0?"⭐ Principal":"🍪 Reto "+i)+"</strong><span>"+p.k+" · "+(i===0?"Sorpresa":"Nivel "+p.d+"/10")+" · "+(solved.has(i)?"✓ Resuelto":"Pendiente")+"</span>";b.onclick=()=>{selected=i;render();window.scrollTo({top:0,behavior:"smooth"})};$("puzzles").append(b)});$("progress").textContent=solved.size+" de 11 resueltos"}
-function check(){if([puzzles[selected].a,...(puzzles[selected].v||[])].some(solution=>norm($("answer").value)===norm(solution))){solved.add(selected);save();$("feedback").textContent="¡Exacto! Has descifrado la frase.";$("feedback").className="feedback good";renderList()}else{$("feedback").textContent="Aún no. Revisa las definiciones y los indicadores.";$("feedback").className="feedback bad"}}
-$("check").onclick=check;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("hint").onclick=()=>{$("feedback").textContent=puzzles[selected].h;$("feedback").className="feedback"};$("explainBtn").onclick=()=>$("explain").classList.toggle("show");$("mainTab").onclick=()=>{selected=0;render()};$("dailyTab").onclick=()=>{selected=1;render()};render();
-</script></body></html>
+const mainPool=daily;
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,;:¡!¿?]/g,"").replace(/\s+/g," ").trim().toLocaleUpperCase("es");
+const now=new Date(),dateKey=[now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");
+$("today").textContent=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+let seed=0;for(const ch of dateKey)seed=(seed*31+ch.charCodeAt(0))>>>0;
+const main=mainPool[seed%daily.length],puzzles=[main,...daily];
+let selected=0,solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem("cryptogram-paco-"+dateKey)||"[]"))}catch(e){}
+function save(){try{localStorage.setItem("cryptogram-paco-"+dateKey,JSON.stringify([...solved]))}catch(e){}}
+function render(){
+ const p=puzzles[selected];
+ $("eyebrow").textContent=selected===0?"Reto principal · dificultad sorpresa":"Reto "+selected+" de 10 · nivel "+p.d+"/10";
+ $("title").textContent=selected===0?"El enigma principal":"Reto "+selected;
+ $("clue").innerHTML=p.c;$("answer").value="";
+ $("feedback").textContent=solved.has(selected)?"✓ Ya lo has resuelto. Puedes repetirlo.":"";
+ $("feedback").className="feedback"+(solved.has(selected)?" good":"");
+ $("explain").textContent=p.e;$("explain").classList.remove("show");
+ $("mainTab").classList.toggle("active",selected===0);$("dailyTab").classList.toggle("active",selected!==0);
+ renderList();
+}
+function renderList(){
+ $("puzzles").innerHTML="";
+ puzzles.forEach((p,i)=>{
+  const b=document.createElement("button");b.className="puzzle"+(i===selected?" selected":"");
+  b.innerHTML="<strong>"+(i===0?"⭐ Principal":"🍪 Reto "+i)+"</strong><span>"+p.k+" · "+(i===0?"Sorpresa":"Nivel "+p.d+"/10")+" · "+(solved.has(i)?"✓ Resuelto":"Pendiente")+"</span>";
+  b.onclick=()=>{selected=i;render();window.scrollTo({top:0,behavior:"smooth"})};$("puzzles").append(b);
+ });
+ $("progress").textContent+="";
+ $("progress").textContent=solved.size+" de 11 resueltos";
+}
+function check(){
+ if(norm($("answer").value)===norm(puzzles[selected].a)){
+  solved.add(selected);save();$("feedback").textContent="¡Exacto! Has descifrado la palabra.";$("feedback").className="feedback good";renderList();
+ }else{$("feedback").textContent="Todavía no. Fíjate en los indicadores y en cómo se transforman las letras.";$("feedback").className="feedback bad";}
+}
+$("check").onclick=check;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("hint").onclick=()=>{$("feedback").textContent=puzzles[selected].h;$("feedback").className="feedback"};
+$("explainBtn").onclick=()=>{$("explain").classList.toggle("show")};
+$("mainTab").onclick=()=>{selected=0;render()};$("dailyTab").onclick=()=>{selected=1;render()};
+render();
+</script>
+</body></html>
