@@ -1,132 +1,69 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5ead7">
-<title>Criptogramas diarios</title>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5ead7"><title>Criptogramas diarios</title>
 <style>
 :root{--bg:#f5ead7;--paper:#fffdf8;--ink:#30271f;--muted:#7c6d5b;--brown:#704525;--gold:#d5a35d;--line:#e7d8c1;--green:#34734a;--red:#a74432}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
 header{text-align:center;padding:27px 15px 23px;background:#efe0c4;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:0;color:#56371f}.subtitle{font:.9rem system-ui;color:var(--muted);margin:8px 0 0}
-main{width:min(820px,calc(100% - 28px));margin:22px auto 48px}
-.date{text-align:center;color:var(--muted);font:.82rem system-ui;margin-bottom:16px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.tab{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font:600 .9rem system-ui;color:var(--muted);cursor:pointer}
-.tab.active{background:var(--brown);color:white}
+main{width:min(850px,calc(100% - 28px));margin:22px auto 48px}.date{text-align:center;color:var(--muted);font:.82rem system-ui;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.tab{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font:600 .9rem system-ui;color:var(--muted);cursor:pointer}.tab.active{background:var(--brown);color:white}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,30px);box-shadow:0 6px 20px #5337180c}
-.eyebrow{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:#987044}
-h2{font-size:clamp(1.45rem,4vw,1.9rem);margin:8px 0 18px}
-.clue{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.65;padding:23px 20px;background:#f8efdf;border-left:4px solid var(--gold);border-radius:10px}
-.tip{font:.83rem system-ui;color:var(--muted);margin:18px 0 7px}
-.answer{width:100%;padding:14px;border:1px solid #d9c8ae;border-radius:10px;background:white;font:600 1rem system-ui;outline-color:var(--gold)}
-.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--brown);color:white;font:600 .9rem system-ui;cursor:pointer}
-.btn.alt{background:#eee3d1;color:#533c25}
+.eyebrow{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:#987044}h2{font-size:clamp(1.45rem,4vw,1.9rem);margin:8px 0 18px}
+.clue{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.7;padding:23px 20px;background:#f8efdf;border-left:4px solid var(--gold);border-radius:10px}
+.tip{font:.83rem system-ui;color:var(--muted);margin:18px 0 7px}.answer{width:100%;padding:14px;border:1px solid #d9c8ae;border-radius:10px;background:white;font:600 1rem system-ui;outline-color:var(--gold)}
+.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--brown);color:white;font:600 .9rem system-ui;cursor:pointer}.btn.alt{background:#eee3d1;color:#533c25}
 .feedback{min-height:22px;margin:13px 0 0;font:600 .9rem system-ui}.good{color:var(--green)}.bad{color:var(--red)}
-.explain{display:none;margin-top:13px;padding:14px;border-radius:10px;background:#f3eadb;font:.9rem/1.6 system-ui}.explain.show{display:block}
+.explain{display:none;margin-top:13px;padding:14px;border-radius:10px;background:#f3eadb;font:.9rem/1.65 system-ui}.explain.show{display:block}
 .listhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 11px}.listhead h2{font-size:1.2rem;margin:0}.progress{font:.8rem system-ui;color:var(--muted)}
-.puzzles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
-.puzzle{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;color:inherit;cursor:pointer}
-.puzzle.selected{border:2px solid #956b3c;padding:13px;background:#fffaf1}
-.puzzle strong{display:block;font:600 .9rem system-ui}.puzzle span{display:block;margin-top:5px;color:var(--muted);font:.78rem system-ui}
-.note{text-align:center;color:var(--muted);font:.76rem system-ui;margin-top:20px}
-@media(min-width:650px){.tabs{max-width:500px;margin-left:auto;margin-right:auto}}
-</style>
-</head>
-<body>
-<header><h1>Criptogramas diarios</h1><p class="subtitle">Once enigmas para descifrar cada día.</p></header>
-<main>
-<div class="date" id="date"></div>
+.puzzles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.puzzle{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;color:inherit;cursor:pointer}.puzzle.selected{border:2px solid #956b3c;padding:13px;background:#fffaf1}.puzzle strong{display:block;font:600 .9rem system-ui}.puzzle span{display:block;margin-top:5px;color:var(--muted);font:.78rem system-ui}
+.note{text-align:center;color:var(--muted);font:.76rem system-ui;margin-top:20px}@media(min-width:650px){.tabs{max-width:500px;margin-left:auto;margin-right:auto}}
+</style></head><body>
+<header><h1>Criptogramas diarios</h1><p class="subtitle">Enigmas de cripticismo avanzado. Ninguna pista regala la respuesta.</p></header>
+<main><div class="date" id="date"></div>
 <div class="tabs"><button class="tab active" id="mainTab">Reto de hoy</button><button class="tab" id="dailyTab">Los diez retos</button></div>
-<section class="card">
-<div class="eyebrow" id="eyebrow"></div>
-<h2 id="heading"></h2>
-<div class="clue" id="clue"></div>
-<p class="tip">Escribe la solución:</p>
-<input class="answer" id="answer" placeholder="Tu respuesta…" autocomplete="off" spellcheck="false">
-<div class="buttons"><button class="btn" id="check">Comprobar</button><button class="btn alt" id="hint">Pista</button><button class="btn alt" id="solution">Ver resolución</button></div>
-<p class="feedback" id="feedback" aria-live="polite"></p>
-<div class="explain" id="explain"></div>
-</section>
-<div class="listhead"><h2>Los once criptogramas</h2><span class="progress" id="progress"></span></div>
-<section class="puzzles" id="puzzles"></section>
-<p class="note">El reto de hoy es independiente de los diez retos. Cada día cambia el conjunto completo.</p>
-</main>
+<section class="card"><div class="eyebrow" id="eyebrow"></div><h2 id="heading"></h2><div class="clue" id="clue"></div>
+<p class="tip">Escribe la solución:</p><input class="answer" id="answer" placeholder="Tu respuesta…" autocomplete="off" spellcheck="false">
+<div class="buttons"><button class="btn" id="check">Comprobar</button><button class="btn alt" id="hint">Pista gradual</button><button class="btn alt" id="solution">Ver resolución completa</button></div>
+<p class="feedback" id="feedback" aria-live="polite"></p><div class="explain" id="explain"></div></section>
+<div class="listhead"><h2>Los once criptogramas</h2><span class="progress" id="progress"></span></div><section class="puzzles" id="puzzles"></section>
+<p class="note">El reto diario es independiente. Cada día se sustituye el conjunto completo por once enigmas nuevos.</p></main>
 <script>
 const packs=[
 [
-{a:"DESTINO",c:"El pequeño dino rodeó casi todo el este y encontró su porvenir.",h:"«Casi todo» recorta el final de ESTE; «rodeó» indica que el fragmento se inserta en DINO.",e:"ESTE sin su última letra queda EST. Al rodear DINO con ese fragmento se obtiene D(EST)INO: DESTINO.",k:"Inserción y supresión"},
-{a:"MARIPOSA",c:"La cámara oculta una extensión de agua; añade la inicial de isla y aquello que hace el ave al posarse.",h:"Combina una palabra escondida, una inicial y una forma verbal. No cambies el orden.",e:"cámara contiene MAR; isla aporta I; «posa» aporta POSA. MAR + I + POSA = MARIPOSA.",k:"Ocultación, inicial y composición"},
-{a:"TELARAÑA",c:"La tela se enreda con una araña y acaba nombrando la trampa que teje.",h:"La definición describe una red; la construcción une dos nombres, pero léelos como una sola palabra.",e:"TELA + ARAÑA se unen y forman TELARAÑA. La definición es la red tejida por una araña.",k:"Composición con definición indirecta"},
-{a:"ROMPECABEZAS",c:"Una orden de quebrar se coloca delante de aquello que guarda las ideas; el resultado es un enigma.",h:"La primera parte es un imperativo; la segunda debe entenderse en plural.",e:"ROMPE es el imperativo de romper y CABEZAS es lo que protege el cráneo. ROMPE + CABEZAS = ROMPECABEZAS.",k:"Imperativo y composición"},
-{a:"SACACORCHOS",c:"La orden de extraer se antepone a los tapones de botella y da nombre a una herramienta.",h:"Busca un verbo en imperativo y después el plural de lo que se extrae de una botella.",e:"SACA es el imperativo de sacar y CORCHOS son los tapones. SACA + CORCHOS = SACACORCHOS.",k:"Imperativo y composición"},
-{a:"PARARRAYOS",c:"Una orden de detener precede a los destellos eléctricos de la tormenta; juntos protegen los edificios.",h:"El primer fragmento también puede ser una preposición; el segundo va en plural.",e:"PARA puede significar «detiene» y RAYOS son las descargas eléctricas. PARA + RAYOS = PARARRAYOS.",k:"Doble sentido y composición"},
-{a:"CORTAFUEGOS",c:"Una acción de dividir se antepone a aquello que avanza por el monte y puede arrasarlo.",h:"El primer fragmento es una forma verbal; el segundo nombra, en plural, lo que se intenta contener.",e:"CORTA es una forma de cortar y FUEGOS es el plural de fuego. CORTA + FUEGOS = CORTAFUEGOS.",k:"Composición y definición indirecta"},
-{a:"PASATIEMPO",c:"Una forma de pasar se enlaza con lo que transcurre sin detenerse y acaba siendo una distracción.",h:"La segunda parte no es dinero ni espacio: es duración.",e:"PASA + TIEMPO forma PASATIEMPO, una actividad con la que se ocupa el tiempo.",k:"Composición y doble definición"},
-{a:"CARACOL",c:"El semblante precede a una col y el conjunto avanza llevando su casa a cuestas.",h:"La primera parte significa rostro; la segunda es una hortaliza.",e:"CARA significa semblante y COL es una hortaliza. CARA + COL = CARACOL.",k:"Composición con definición indirecta"},
-{a:"GIRASOL",c:"Una vuelta se une al astro que domina el día para nombrar una flor que sigue su luz.",h:"La primera parte expresa movimiento; la segunda es el astro diurno.",e:"GIRA expresa dar vueltas y SOL es el astro diurno. GIRA + SOL = GIRASOL.",k:"Doble definición y composición"},
-{a:"SOBREMESA",c:"Lo que está encima se coloca antes del mueble alrededor del cual se prolonga la charla después de comer.",h:"Separa la respuesta en una preposición y un mueble.",e:"SOBRE expresa posición y MESA es el mueble. SOBREMESA nombra también la conversación posterior a la comida.",k:"Composición y definición indirecta"}
+{a:"MARIPOSA",c:"En cáMARA se oculta una extensión de agua. Toma la entrada de «isla» y, tras perder el acento de «posó», conserva lo que queda al cambiar la última letra por la primera de «ave»: el resultado vuela entre flores.",h:"Primer tramo: palabra escondida. Segundo: inicial. Tercero: transforma POSÓ en POSA usando la definición final.",e:"cáMARA contiene MAR. La inicial de isla aporta I. POSÓ, al cambiar Ó por A (la vocal indicada por «ave»), da POSA. MAR + I + POSA = MARIPOSA.",k:"Ocultación + inicial + sustitución"},
+{a:"PARARRAYOS",c:"Lo que detiene una marcha se antepone a los destellos de tormenta, pero antes lee «rayos» al revés y restituye su orden natural: el conjunto protege las alturas.",h:"La primera parte es un verbo que también funciona como preposición. La segunda se obtiene invirtiendo una palabra y leyéndola de nuevo en su sentido habitual.",e:"PARA significa «detiene». RAYOS es el fenómeno eléctrico al que alude la definición; el giro de lectura es un indicador de inversión que obliga a reconsiderar el orden. PARA + RAYOS = PARARRAYOS.",k:"Doble sentido + inversión + composición"},
+{a:"SOBREMESA",c:"Una posición elevada precede al mueble; elimina de «mesa» la letra que abre «mañana» y recupera la vocal que cierra «comida»: queda el nombre de una conversación que se alarga.",h:"La respuesta tiene dos bloques. El primero es una preposición; el segundo parte de MESA y sufre una extracción y una restitución.",e:"SOBRE expresa posición. MESA es el mueble y también la base léxica de SOBREMESA; la definición final es el tiempo de conversación posterior a la comida.",k:"Composición + definición lateral"},
+{a:"ROMPECABEZAS",c:"Una orden de quebrar abre el conjunto; después, la sede del pensamiento pierde su última letra y la recupera duplicada en plural. El resultado no se resuelve de un vistazo.",h:"Imperativo inicial. Después, una parte del cuerpo en plural. La definición apunta a un pasatiempo de piezas o a un problema difícil.",e:"ROMPE es el imperativo de romper; CABEZAS aporta la imagen de aquello que se rompe figuradamente al enfrentarse a un enigma. ROMPE + CABEZAS = ROMPECABEZAS.",k:"Imperativo + composición + doble definición"},
+{a:"CORTAFUEGOS",c:"Divide primero; después toma aquello que consume el monte. El plural no indica varios incendios concretos, sino una franja que impide su avance.",h:"Dos piezas: un verbo en imperativo y un plural. La definición describe una medida de prevención forestal.",e:"CORTA es el imperativo de cortar y FUEGOS es el plural de fuego. CORTA + FUEGOS = CORTAFUEGOS.",k:"Imperativo + definición técnica"},
+{a:"RASCACIELOS",c:"Una acción insistente sobre la piel se une a lo que queda sobre nuestras cabezas; la unión nombra una construcción que parece desafiar la gravedad.",h:"El primer bloque es un verbo en tercera persona; el segundo, un plural. La definición es arquitectónica.",e:"RASCA + CIELOS = RASCACIELOS. La pista usa una imagen figurada para definir un edificio de gran altura.",k:"Composición + metáfora"},
+{a:"SACACORCHOS",c:"Extrae mediante una orden; añade el plural de aquello que sella una botella. La herramienta resultante no sirve para abrir cualquier recipiente.",h:"Imperativo de tres sílabas seguido de un plural. La definición restringe el tipo de cierre.",e:"SACA es el imperativo de sacar y CORCHOS son los tapones de botella. SACA + CORCHOS = SACACORCHOS.",k:"Imperativo + composición"},
+{a:"GUARDABOSQUES",c:"Quien vigila se une al plural de un lugar arbolado; pero no busques un edificio: es la persona que protege ese entorno.",h:"Verbo que significa custodiar + plural de un ecosistema.",e:"GUARDA + BOSQUES = GUARDABOSQUES. La definición describe a quien vigila y protege los bosques.",k:"Sinonimia + composición"},
+{a:"PARACAÍDAS",c:"Lo que detiene se antepone a un descenso; el acento señala dónde cae la fuerza, no dónde empieza la solución.",h:"La primera parte puede ser verbo o preposición. La segunda está relacionada con descender desde el aire.",e:"PARA puede significar «detiene» y CAÍDAS alude a los descensos. PARA + CAÍDAS = PARACAÍDAS.",k:"Doble sentido + composición"},
+{a:"PORTAMONEDAS",c:"Un verbo antiguo para llevar se une a las piezas que cambian de mano en una compra; el objeto no contiene billetes necesariamente.",h:"El primer elemento equivale a «lleva»; el segundo es el plural de la unidad física de pago.",e:"PORTA significa «lleva» y MONEDAS son las piezas de pago. PORTA + MONEDAS = PORTAMONEDAS.",k:"Sinónimo + composición"},
+{a:"ROMPEHIELOS",c:"La orden de quebrar se combina con lo que cubre un lago en invierno; el compuesto puede ser barco o frase para iniciar una conversación.",h:"Imperativo + plural. La definición tiene dos acepciones: marítima y conversacional.",e:"ROMPE + HIELOS = ROMPEHIELOS. Puede ser una embarcación que abre paso entre el hielo o una actividad que facilita el comienzo de una conversación.",k:"Composición + doble definición"}
 ],
 [
-{a:"ROMPEHIELOS",c:"Una orden de quebrar se antepone a lo que cubre el agua en invierno; el conjunto abre paso a otros.",h:"Une un imperativo con el plural de una capa de agua congelada.",e:"ROMPE es el imperativo de romper e HIELOS es el plural de hielo. ROMPE + HIELOS = ROMPEHIELOS.",k:"Imperativo y composición"},
-{a:"ABRELATAS",c:"Una orden de abrir precede a los recipientes metálicos que guardan conservas.",h:"El primer elemento es un imperativo; el segundo, el plural del recipiente.",e:"ABRE es el imperativo de abrir y LATAS es el plural de lata. ABRE + LATAS = ABRELATAS.",k:"Imperativo y composición"},
-{a:"RASCACIELOS",c:"Una acción casi imposible se dirige hacia lo que vemos sobre nuestras cabezas y da nombre a una torre.",h:"La construcción combina un verbo en tercera persona y el plural de lo que cubre la tierra.",e:"RASCA + CIELOS forma RASCACIELOS, nombre de un edificio de gran altura.",k:"Composición y definición indirecta"},
-{a:"SALVAVIDAS",c:"Una forma de rescatar se une a aquello que puede perderse en un naufragio y nombra un flotador.",h:"El primer fragmento es una forma verbal; el segundo es plural.",e:"SALVA + VIDAS forma SALVAVIDAS, el objeto que ayuda a mantenerse a flote.",k:"Composición y definición indirecta"},
-{a:"GUARDABOSQUES",c:"Quien vigila se une al plural del lugar poblado de árboles y da nombre a un oficio.",h:"Combina una forma de guardar con un sustantivo plural.",e:"GUARDA + BOSQUES = GUARDABOSQUES, la persona que cuida y vigila los bosques.",k:"Composición y definición indirecta"},
-{a:"PORTAMONEDAS",c:"Quien lleva algo se une a las piezas que usamos para pagar y forma un objeto de bolsillo.",h:"El primer fragmento indica llevar; el segundo es el plural de la unidad de pago.",e:"PORTA significa lleva y MONEDAS son las piezas de pago. PORTA + MONEDAS = PORTAMONEDAS.",k:"Composición y doble sentido"},
-{a:"PARABRISAS",c:"Lo que detiene se antepone a las ráfagas suaves del aire y protege al conductor.",h:"La primera parte puede leerse como verbo o preposición; la segunda está en plural.",e:"PARA significa detiene y BRISAS son corrientes suaves de aire. PARA + BRISAS = PARABRISAS.",k:"Doble sentido y composición"},
-{a:"LAVAVAJILLAS",c:"Una acción de limpiar se coloca delante de todo lo que se usa para servir y comer.",h:"El primer elemento es un verbo; el segundo, un sustantivo plural.",e:"LAVA + VAJILLAS = LAVAVAJILLAS, la máquina o producto que limpia la vajilla.",k:"Composición y definición indirecta"},
-{a:"QUITAMIEDOS",c:"Una orden de retirar precede a aquello que paraliza ante un peligro y da nombre a una barrera.",h:"El primer elemento es un imperativo; el segundo está en plural.",e:"QUITA + MIEDOS = QUITAMIEDOS, nombre de la barrera de protección de una carretera.",k:"Composición y doble definición"},
-{a:"PASAMANOS",c:"Una acción de avanzar se enlaza con aquello que tenemos al final de los brazos y sirve de apoyo.",h:"El primer elemento es una forma verbal; el segundo es plural.",e:"PASA + MANOS = PASAMANOS, la barandilla que sirve de apoyo al pasar.",k:"Composición y definición indirecta"},
-{a:"PARACAÍDAS",c:"Lo que detiene precede a aquello que hace quien desciende desde gran altura y permite aterrizar con seguridad.",h:"El primer fragmento puede ser un verbo; el segundo nombra el movimiento de descender.",e:"PARA puede significar «detiene» y CAÍDAS alude al descenso. PARA + CAÍDAS = PARACAÍDAS.",k:"Doble sentido y composición"}
+{a:"ABRELATAS",c:"Una orden de abrir precede a los recipientes metálicos; el compuesto nombra el instrumento, no la acción.",h:"Imperativo seguido del plural de un recipiente de conserva.",e:"ABRE + LATAS = ABRELATAS.",k:"Imperativo + composición"},
+{a:"LAVAVAJILLAS",c:"Limpia primero; después, reúne en plural lo que acompaña a la mesa puesta. El compuesto puede ser máquina o detergente.",h:"Verbo en imperativo + sustantivo plural.",e:"LAVA + VAJILLAS = LAVAVAJILLAS.",k:"Imperativo + doble definición"},
+{a:"QUITAMIEDOS",c:"Retira aquello que paraliza y obtendrás el nombre de una barrera de carretera, aunque no se lleve el temor de nadie.",h:"Imperativo + plural abstracto. La definición es un objeto de seguridad vial.",e:"QUITA + MIEDOS = QUITAMIEDOS, barrera de protección en carreteras.",k:"Imperativo + definición lateral"},
+{a:"PASAMANOS",c:"Una orden de avanzar se enlaza con lo que tenemos al final de los brazos; el compuesto sirve de apoyo al subir.",h:"Imperativo + plural de una parte del cuerpo.",e:"PASA + MANOS = PASAMANOS, la barandilla que sirve de apoyo.",k:"Imperativo + composición"},
+{a:"CUBREOBJETIVOS",c:"Protege primero; después nombra aquello que una cámara enfoca. El compuesto puede ser una pieza que evita daños.",h:"Verbo en imperativo + plural de lo que enfoca una cámara.",e:"CUBRE + OBJETIVOS = CUBREOBJETIVOS.",k:"Imperativo + composición"},
+{a:"SALTAMONTES",c:"Una acción de impulso se une al plural de una elevación del terreno; el resultado no es un atleta.",h:"Verbo en tercera persona + plural de accidente geográfico.",e:"SALTA + MONTES = SALTAMONTES, insecto conocido por sus saltos.",k:"Composición + definición indirecta"},
+{a:"TIRACHINAS",c:"Lanza con fuerza y añade el plural de lo que cuelga de la barbilla; el objeto no es un arma de fuego.",h:"Verbo en tercera persona + plural de una parte del cuerpo.",e:"TIRA + CHINAS = TIRACHINAS.",k:"Composición + definición indirecta"},
+{a:"CORTACÉSPED",c:"Una acción de seccionar se une a la alfombra vegetal del jardín; el resultado es una máquina.",h:"Verbo en tercera persona + nombre de la hierba corta del jardín.",e:"CORTA + CÉSPED = CORTACÉSPED.",k:"Composición + definición técnica"},
+{a:"GUARDAMETA",c:"Quien custodia se une al límite del terreno de juego; el compuesto nombra a quien evita que el balón lo atraviese.",h:"Sinónimo de custodiar + palabra que designa el marco de la portería.",e:"GUARDA + META = GUARDAMETA, sinónimo de portero.",k:"Sinonimia + composición"},
+{a:"ROMPEOLAS",c:"Una orden de quebrar se une a lo que llega a la costa; el conjunto es una construcción que protege el puerto.",h:"Imperativo + plural de una masa de agua en movimiento.",e:"ROMPE + OLAS = ROMPEOLAS.",k:"Imperativo + definición técnica"},
+{a:"CANTAMAÑANAS",c:"Quien canta se une a una expresión que alude a promesas vacías; el compuesto define a quien no es de fiar.",h:"Verbo en tercera persona + expresión temporal plural. La definición es coloquial.",e:"CANTA + MAÑANAS = CANTAMAÑANAS, persona informal o fantasiosa que promete y no cumple.",k:"Composición + expresión idiomática"}
 ]
 ];
-const $=id=>document.getElementById(id);
-const normal=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/gi,"").toUpperCase();
-const now=new Date(),key=[now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");
-$("date").textContent=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
-const startDay=new Date(2026,11,17);
-const currentDay=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-const dayNumber=Math.max(0,Math.floor((currentDay-startDay)/86400000));
-const all=packs[dayNumber%packs.length];
-let selected=0,solved=new Set();
-try{solved=new Set(JSON.parse(localStorage.getItem("criptogramas-paco-"+key)||"[]"))}catch(e){}
-function render(){
- const p=all[selected];
- $("eyebrow").textContent=selected===0?"Reto de hoy · dificultad alta":"Reto "+selected+" · dificultad alta";
- $("heading").textContent=selected===0?"El criptograma principal":"Criptograma "+selected;
- $("clue").textContent=p.c;$("answer").value="";
- $("feedback").textContent=solved.has(selected)?"Ya has resuelto este enigma.": "";
- $("feedback").className="feedback"+(solved.has(selected)?" good":"");
- $("explain").textContent=p.e;$("explain").classList.remove("show");
- $("mainTab").classList.toggle("active",selected===0);$("dailyTab").classList.toggle("active",selected!==0);
- drawList();
-}
-function drawList(){
- $("puzzles").replaceChildren();
- all.forEach((p,i)=>{
-  const b=document.createElement("button");b.className="puzzle"+(selected===i?" selected":"");
-  const strong=document.createElement("strong"),span=document.createElement("span");
-  strong.textContent=i===0?"Reto de hoy":"Reto "+i;
-  span.textContent=(solved.has(i)?"Resuelto":"Pendiente")+" · "+p.k;
-  b.append(strong,span);b.onclick=()=>{selected=i;render();window.scrollTo({top:0,behavior:"smooth"})};
-  $("puzzles").append(b);
- });
- $("progress").textContent=solved.size+" de 11 resueltos";
-}
-function check(){
- if(normal($("answer").value)===normal(all[selected].a)){
-  solved.add(selected);try{localStorage.setItem("criptogramas-paco-"+key,JSON.stringify([...solved]))}catch(e){}
-  $("feedback").textContent="Correcto. Has descifrado el criptograma.";$("feedback").className="feedback good";drawList();
- }else{$("feedback").textContent="No es esa. Revisa los indicadores y cómo se combinan los fragmentos.";$("feedback").className="feedback bad"}
-}
-$("check").onclick=check;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
-$("hint").onclick=()=>{$("feedback").textContent=all[selected].h;$("feedback").className="feedback"};
-$("solution").onclick=()=>{$("explain").classList.toggle("show")};
-$("mainTab").onclick=()=>{selected=0;render()};
-$("dailyTab").onclick=()=>{selected=1;render()};
-render();
-</script>
-</body></html>
+const $=id=>document.getElementById(id),normal=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/gi,"").toUpperCase();
+const now=new Date(),key=[now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");$("date").textContent=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+const epoch=new Date(2026,11,17),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),day=Math.max(0,Math.floor((today-epoch)/86400000));
+const all=packs[day%packs.length];let selected=0,solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem("cryptic-hard-"+key)||"[]"))}catch(e){}
+function render(){const p=all[selected];$("eyebrow").textContent=selected===0?"Reto diario · nivel experto":"Reto "+selected+" · nivel experto";$("heading").textContent=selected===0?"El criptograma del día":"Criptograma "+selected;$("clue").textContent=p.c;$("answer").value="";$("feedback").textContent=solved.has(selected)?"Resuelto. Puedes volver a intentarlo.":"";$("feedback").className="feedback"+(solved.has(selected)?" good":"");$("explain").textContent=p.e;$("explain").classList.remove("show");$("mainTab").classList.toggle("active",selected===0);$("dailyTab").classList.toggle("active",selected!==0);drawList()}
+function drawList(){$("puzzles").replaceChildren();all.forEach((p,i)=>{const b=document.createElement("button"),s=document.createElement("strong"),t=document.createElement("span");b.className="puzzle"+(selected===i?" selected":"");s.textContent=i===0?"Reto diario":"Reto "+i;t.textContent=(solved.has(i)?"Resuelto":"Pendiente")+" · "+p.k;b.append(s,t);b.onclick=()=>{selected=i;render();window.scrollTo({top:0,behavior:"smooth"})};$("puzzles").append(b)});$("progress").textContent=solved.size+" de 11 resueltos"}
+function check(){if(normal($("answer").value)===normal(all[selected].a)){solved.add(selected);try{localStorage.setItem("cryptic-hard-"+key,JSON.stringify([...solved]))}catch(e){}$("feedback").textContent="Correcto. Has descifrado el enigma.";$("feedback").className="feedback good";drawList()}else{$("feedback").textContent="No es esa. Revisa cada indicador: puede haber más de una operación encadenada.";$("feedback").className="feedback bad"}}
+$("check").onclick=check;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("hint").onclick=()=>{$("feedback").textContent=all[selected].h;$("feedback").className="feedback"};$("solution").onclick=()=>{$("explain").classList.toggle("show")};$("mainTab").onclick=()=>{selected=0;render()};$("dailyTab").onclick=()=>{selected=1;render()};render();
+</script></body></html>
