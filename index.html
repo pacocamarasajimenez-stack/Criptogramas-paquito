@@ -12,7 +12,7 @@ main{width:min(780px,calc(100% - 28px));margin:22px auto 45px}.date{text-align:c
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}.tab{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font:600 .9rem system-ui;color:var(--muted)}.tab.active{background:var(--brown);color:white}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,4vw,28px);box-shadow:0 6px 20px #5337180c}
 .eyebrow{font:700 .72rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:#987044}h2{font-size:clamp(1.5rem,4vw,1.9rem);margin:8px 0}.desc{font:.9rem system-ui;color:var(--muted);margin:0 0 18px}
-.clue{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.6;padding:22px 19px;background:#f8efdf;border-left:4px solid var(--gold);border-radius:10px}.clue strong{color:#704525}
+.clue{font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.6;padding:22px 19px;background:#f8efdf;border-left:4px solid var(--gold);border-radius:10px;text-transform:lowercase}.clue strong{color:#704525}
 .tip{font:.83rem system-ui;color:var(--muted);margin:17px 0 7px}.answer{width:100%;padding:14px;border:1px solid #d9c8ae;border-radius:10px;background:white;font:600 1rem system-ui;outline-color:var(--gold)}
 .buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--brown);color:white;font:600 .9rem system-ui}.btn.alt{background:#eee3d1;color:#533c25}
 .feedback{min-height:22px;margin:13px 0 0;font:600 .9rem system-ui}.good{color:var(--green)}.bad{color:var(--red)}
@@ -30,7 +30,6 @@ main{width:min(780px,calc(100% - 28px));margin:22px auto 45px}.date{text-align:c
 <div class="tabs"><button class="tab active" id="mainTab">⭐ Criptograma principal</button><button class="tab" id="dailyTab">🍪 Los 10 retos</button></div>
 <section class="card">
 <div class="eyebrow" id="eyebrow"></div><h2 id="title"></h2>
-<p class="desc" id="desc">Cada pista contiene una definición y una operación críptica. Descubre la palabra.</p>
 <div class="clue" id="clue"></div>
 <p class="tip">Escribe la solución:</p>
 <input class="answer" id="answer" placeholder="Tu respuesta…" autocomplete="off" spellcheck="false">
