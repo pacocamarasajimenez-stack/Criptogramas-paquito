@@ -52,32 +52,50 @@ h2{font-size:clamp(1.45rem,4vw,1.9rem);margin:8px 0 18px}
 </section>
 <div class="listhead"><h2>Los once criptogramas</h2><span class="progress" id="progress"></span></div>
 <section class="puzzles" id="puzzles"></section>
-<p class="note">Todos los enigmas parten de dificultad 9/10. El reto de hoy se elige al azar.</p>
+<p class="note">El reto de hoy es independiente de los diez retos. Cada día cambia el conjunto completo.</p>
 </main>
 <script>
-const enigmas=[
+const packs=[
+[
 {a:"DESTINO",c:"El pequeño dino rodeó casi todo el este y encontró su porvenir.",h:"«Casi todo» recorta el final de ESTE; «rodeó» indica que el fragmento se inserta en DINO.",e:"ESTE sin su última letra queda EST. Al rodear DINO con ese fragmento se obtiene D(EST)INO: DESTINO.",k:"Inserción y supresión"},
-{a:"CARACOL",c:"El semblante se une a una verdura para nombrar a quien lleva la casa a cuestas.",h:"La definición está al final. Antes, une dos palabras que significan rostro y hortaliza.",e:"CARA significa semblante y COL es una verdura. Al unirlas se forma CARACOL.",k:"Composición por yuxtaposición"},
-{a:"MARIPOSA",c:"En cámara se esconde el mar; añade la inicial de isla y aquello que hace un pájaro al posarse.",h:"Hay tres fragmentos: uno escondido, una inicial y una forma verbal.",e:"cáMARA contiene MAR; la inicial de isla aporta I; «se posa» aporta POSA. MAR + I + POSA forma MARIPOSA.",k:"Ocultación, inicial y unión"},
-{a:"GIRASOL",c:"Una vuelta completa y el astro del día se juntan para buscar la flor que sigue la luz.",h:"Interpreta la primera parte como una acción y la segunda como el nombre del astro.",e:"GIRA expresa dar vueltas y SOL es el astro diurno. GIRA + SOL forma GIRASOL.",k:"Doble definición y composición"},
-{a:"PARAGUAS",c:"Lo que detiene una acción precede a aquello que cae de las nubes; el conjunto protege al caminante.",h:"La primera parte también puede ser una preposición; la segunda está en plural.",e:"PARA puede significar «detiene» y AGUAS es lo que cae de las nubes. PARA + AGUAS forma PARAGUAS.",k:"Doble sentido y composición"},
-{a:"SOBREMESA",c:"Lo que está encima se coloca antes del mueble donde se alarga la conversación tras comer.",h:"Divide la respuesta en dos palabras: una expresa posición y otra es un mueble.",e:"SOBRE expresa posición y MESA es el mueble. SOBREMESA nombra también el tiempo de conversación posterior a la comida.",k:"Composición y doble definición"},
-{a:"PASATIEMPO",c:"Una forma de pasar, seguida de aquello que se consume sin poder guardarlo, da nombre a una distracción.",h:"La primera parte es «pasa»; la segunda no es dinero ni espacio, sino duración.",e:"PASA + TIEMPO forma PASATIEMPO, una actividad con la que se ocupa el tiempo.",k:"Composición con definición indirecta"},
-{a:"ROMPECABEZAS",c:"Una orden de quebrar seguida de lo que todos tenemos sobre los hombros da nombre a un enigma difícil.",h:"La primera parte es un imperativo; la segunda debe entenderse en plural.",e:"ROMPE es una orden y CABEZAS es lo que tenemos sobre los hombros. ROMPE + CABEZAS forma ROMPECABEZAS.",k:"Imperativo y composición"},
-{a:"SACACORCHOS",c:"La orden de extraer precede a los tapones de botella y da nombre a un utensilio.",h:"Busca un verbo en imperativo y después el nombre plural de lo que se extrae de una botella.",e:"SACA es el imperativo de sacar y CORCHOS son los tapones. SACA + CORCHOS forma SACACORCHOS.",k:"Imperativo y composición"},
-{a:"CORTAFUEGOS",c:"Una acción de dividir precede a aquello que puede propagarse por el monte y arrasarlo.",h:"El primer fragmento es una forma verbal; el segundo, el plural de lo que se intenta contener.",e:"CORTA es una forma de cortar y FUEGOS es el plural de fuego. CORTA + FUEGOS forma CORTAFUEGOS.",k:"Composición y definición indirecta"}
+{a:"MARIPOSA",c:"La cámara oculta una extensión de agua; añade la inicial de isla y aquello que hace el ave al posarse.",h:"Combina una palabra escondida, una inicial y una forma verbal. No cambies el orden.",e:"cámara contiene MAR; isla aporta I; «posa» aporta POSA. MAR + I + POSA = MARIPOSA.",k:"Ocultación, inicial y composición"},
+{a:"TELARAÑA",c:"La tela se enreda con una araña y acaba nombrando la trampa que teje.",h:"La definición describe una red; la construcción une dos nombres, pero léelos como una sola palabra.",e:"TELA + ARAÑA se unen y forman TELARAÑA. La definición es la red tejida por una araña.",k:"Composición con definición indirecta"},
+{a:"ROMPECABEZAS",c:"Una orden de quebrar se coloca delante de aquello que guarda las ideas; el resultado es un enigma.",h:"La primera parte es un imperativo; la segunda debe entenderse en plural.",e:"ROMPE es el imperativo de romper y CABEZAS es lo que protege el cráneo. ROMPE + CABEZAS = ROMPECABEZAS.",k:"Imperativo y composición"},
+{a:"SACACORCHOS",c:"La orden de extraer se antepone a los tapones de botella y da nombre a una herramienta.",h:"Busca un verbo en imperativo y después el plural de lo que se extrae de una botella.",e:"SACA es el imperativo de sacar y CORCHOS son los tapones. SACA + CORCHOS = SACACORCHOS.",k:"Imperativo y composición"},
+{a:"PARARRAYOS",c:"Una orden de detener precede a los destellos eléctricos de la tormenta; juntos protegen los edificios.",h:"El primer fragmento también puede ser una preposición; el segundo va en plural.",e:"PARA puede significar «detiene» y RAYOS son las descargas eléctricas. PARA + RAYOS = PARARRAYOS.",k:"Doble sentido y composición"},
+{a:"CORTAFUEGOS",c:"Una acción de dividir se antepone a aquello que avanza por el monte y puede arrasarlo.",h:"El primer fragmento es una forma verbal; el segundo nombra, en plural, lo que se intenta contener.",e:"CORTA es una forma de cortar y FUEGOS es el plural de fuego. CORTA + FUEGOS = CORTAFUEGOS.",k:"Composición y definición indirecta"},
+{a:"PASATIEMPO",c:"Una forma de pasar se enlaza con lo que transcurre sin detenerse y acaba siendo una distracción.",h:"La segunda parte no es dinero ni espacio: es duración.",e:"PASA + TIEMPO forma PASATIEMPO, una actividad con la que se ocupa el tiempo.",k:"Composición y doble definición"},
+{a:"CARACOL",c:"El semblante precede a una col y el conjunto avanza llevando su casa a cuestas.",h:"La primera parte significa rostro; la segunda es una hortaliza.",e:"CARA significa semblante y COL es una hortaliza. CARA + COL = CARACOL.",k:"Composición con definición indirecta"},
+{a:"GIRASOL",c:"Una vuelta se une al astro que domina el día para nombrar una flor que sigue su luz.",h:"La primera parte expresa movimiento; la segunda es el astro diurno.",e:"GIRA expresa dar vueltas y SOL es el astro diurno. GIRA + SOL = GIRASOL.",k:"Doble definición y composición"},
+{a:"SOBREMESA",c:"Lo que está encima se coloca antes del mueble alrededor del cual se prolonga la charla después de comer.",h:"Separa la respuesta en una preposición y un mueble.",e:"SOBRE expresa posición y MESA es el mueble. SOBREMESA nombra también la conversación posterior a la comida.",k:"Composición y definición indirecta"}
+],
+[
+{a:"ROMPEHIELOS",c:"Una orden de quebrar se antepone a lo que cubre el agua en invierno; el conjunto abre paso a otros.",h:"Une un imperativo con el plural de una capa de agua congelada.",e:"ROMPE es el imperativo de romper e HIELOS es el plural de hielo. ROMPE + HIELOS = ROMPEHIELOS.",k:"Imperativo y composición"},
+{a:"ABRELATAS",c:"Una orden de abrir precede a los recipientes metálicos que guardan conservas.",h:"El primer elemento es un imperativo; el segundo, el plural del recipiente.",e:"ABRE es el imperativo de abrir y LATAS es el plural de lata. ABRE + LATAS = ABRELATAS.",k:"Imperativo y composición"},
+{a:"RASCACIELOS",c:"Una acción casi imposible se dirige hacia lo que vemos sobre nuestras cabezas y da nombre a una torre.",h:"La construcción combina un verbo en tercera persona y el plural de lo que cubre la tierra.",e:"RASCA + CIELOS forma RASCACIELOS, nombre de un edificio de gran altura.",k:"Composición y definición indirecta"},
+{a:"SALVAVIDAS",c:"Una forma de rescatar se une a aquello que puede perderse en un naufragio y nombra un flotador.",h:"El primer fragmento es una forma verbal; el segundo es plural.",e:"SALVA + VIDAS forma SALVAVIDAS, el objeto que ayuda a mantenerse a flote.",k:"Composición y definición indirecta"},
+{a:"GUARDABOSQUES",c:"Quien vigila se une al plural del lugar poblado de árboles y da nombre a un oficio.",h:"Combina una forma de guardar con un sustantivo plural.",e:"GUARDA + BOSQUES = GUARDABOSQUES, la persona que cuida y vigila los bosques.",k:"Composición y definición indirecta"},
+{a:"PORTAMONEDAS",c:"Quien lleva algo se une a las piezas que usamos para pagar y forma un objeto de bolsillo.",h:"El primer fragmento indica llevar; el segundo es el plural de la unidad de pago.",e:"PORTA significa lleva y MONEDAS son las piezas de pago. PORTA + MONEDAS = PORTAMONEDAS.",k:"Composición y doble sentido"},
+{a:"PARABRISAS",c:"Lo que detiene se antepone a las ráfagas suaves del aire y protege al conductor.",h:"La primera parte puede leerse como verbo o preposición; la segunda está en plural.",e:"PARA significa detiene y BRISAS son corrientes suaves de aire. PARA + BRISAS = PARABRISAS.",k:"Doble sentido y composición"},
+{a:"LAVAVAJILLAS",c:"Una acción de limpiar se coloca delante de todo lo que se usa para servir y comer.",h:"El primer elemento es un verbo; el segundo, un sustantivo plural.",e:"LAVA + VAJILLAS = LAVAVAJILLAS, la máquina o producto que limpia la vajilla.",k:"Composición y definición indirecta"},
+{a:"QUITAMIEDOS",c:"Una orden de retirar precede a aquello que paraliza ante un peligro y da nombre a una barrera.",h:"El primer elemento es un imperativo; el segundo está en plural.",e:"QUITA + MIEDOS = QUITAMIEDOS, nombre de la barrera de protección de una carretera.",k:"Composición y doble definición"},
+{a:"PASAMANOS",c:"Una acción de avanzar se enlaza con aquello que tenemos al final de los brazos y sirve de apoyo.",h:"El primer elemento es una forma verbal; el segundo es plural.",e:"PASA + MANOS = PASAMANOS, la barandilla que sirve de apoyo al pasar.",k:"Composición y definición indirecta"},
+{a:"PARACAÍDAS",c:"Lo que detiene precede a aquello que hace quien desciende desde gran altura y permite aterrizar con seguridad.",h:"El primer fragmento puede ser un verbo; el segundo nombra el movimiento de descender.",e:"PARA puede significar «detiene» y CAÍDAS alude al descenso. PARA + CAÍDAS = PARACAÍDAS.",k:"Doble sentido y composición"}
+]
 ];
 const $=id=>document.getElementById(id);
 const normal=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/gi,"").toUpperCase();
 const now=new Date(),key=[now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");
 $("date").textContent=new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
-let seed=0;for(const ch of key)seed=(seed*33+ch.charCodeAt(0))>>>0;
-const mainIndex=seed%enigmas.length,all=[enigmas[mainIndex],...enigmas];
+const startDay=new Date(2026,11,17);
+const currentDay=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dayNumber=Math.max(0,Math.floor((currentDay-startDay)/86400000));
+const all=packs[dayNumber%packs.length];
 let selected=0,solved=new Set();
 try{solved=new Set(JSON.parse(localStorage.getItem("criptogramas-paco-"+key)||"[]"))}catch(e){}
 function render(){
  const p=all[selected];
- $("eyebrow").textContent=selected===0?"Reto de hoy · dificultad 9/10 o superior":"Reto "+selected+" · dificultad 9/10 o superior";
+ $("eyebrow").textContent=selected===0?"Reto de hoy · dificultad alta":"Reto "+selected+" · dificultad alta";
  $("heading").textContent=selected===0?"El criptograma principal":"Criptograma "+selected;
  $("clue").textContent=p.c;$("answer").value="";
  $("feedback").textContent=solved.has(selected)?"Ya has resuelto este enigma.": "";
